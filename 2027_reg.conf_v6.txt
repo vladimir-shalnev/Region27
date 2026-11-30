@@ -1,5 +1,5 @@
 
-﻿#ver5.0
+﻿#ver6.0
 
 #>---------------------------------- Параметры конфигурации ----------------------------------<#
 
@@ -134,28 +134,17 @@ config_stand_1_var[vm_5]='
         name            = PROVIDER-SW
         config_template = Alt-Server_11.1
         startup         = order=2,up=10,down=30
-<<<<<<< HEAD
-        network_1       = 🖧: GW-3 <-> PROVIDER-SW
-        network_2       = 🖧: PROVIDER-SW <-> PROVIDER-GW
-	network_3       = 🖧: PROVIDER-SW <-> PROVIDER-GW
-=======
         network_0       = 🖧: GW-3 <-> PROVIDER-SW
         network_1       = 🖧: PROVIDER-SW(1) <-> PROVIDER-GW(1)
-	network_2       = 🖧: PROVIDER-SW(2) <-> PROVIDER-GW(2)
->>>>>>> b45e8f7b22abeda508c4fd75f95ad57f91392450
+		network_2       = 🖧: PROVIDER-SW(2) <-> PROVIDER-GW(2)
 '
 
 config_stand_1_var[vm_6]='
         name            = PROVIDER-GW
         config_template = EcoRouterOS
         startup         = order=1,up=10,down=0
-<<<<<<< HEAD
-        network_1       = 🖧: PROVIDER-SW <-> PROVIDER-GW
-	network_2       = 🖧: PROVIDER-SW <-> PROVIDER-GW
-=======
         network_1       = 🖧: PROVIDER-SW(1) <-> PROVIDER-GW(1)
-	network_2       = 🖧: PROVIDER-SW(2) <-> PROVIDER-GW(2)
->>>>>>> b45e8f7b22abeda508c4fd75f95ad57f91392450
+		network_2       = 🖧: PROVIDER-SW(2) <-> PROVIDER-GW(2)
 '
 
 config_stand_1_var[vm_7]='

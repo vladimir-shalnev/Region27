@@ -25,7 +25,7 @@ config_templates[Alt-Server_11.1]='
 '
 
 config_templates[Alt-Workstation_11.2]='
-        templ_descr = Базовый шаблон для Альт Рабочая Станция 10.2
+        templ_descr = Базовый шаблон для Альт Рабочая Станция 11.2
         os_descr    = Альт Рабочая Станция 11.2
         tags        = alt_workstation_11.2
         ostype      = l26
@@ -135,9 +135,9 @@ config_stand_1_var[vm_5]='
         name            = PROVIDER-SW
         config_template = Alt-Server_11.1
         startup         = order=2,up=10,down=30
-        network_0       = 🖧: GW-3 <-> PROVIDER-SW
-        network_1       = 🖧: PROVIDER-SW <-> PROVIDER-GW
-		network_2       = 🖧: PROVIDER-SW <-> PROVIDER-GW
+        network_1       = 🖧: GW-3 <-> PROVIDER-SW
+        network_2       = 🖧: PROVIDER-SW <-> PROVIDER-GW
+	network_3       = 🖧: PROVIDER-SW <-> PROVIDER-GW
 '
 
 config_stand_1_var[vm_6]='
@@ -145,7 +145,7 @@ config_stand_1_var[vm_6]='
         config_template = EcoRouterOS
         startup         = order=1,up=10,down=0
         network_1       = 🖧: PROVIDER-SW <-> PROVIDER-GW
-		network_2       = 🖧: PROVIDER-SW <-> PROVIDER-GW
+	network_2       = 🖧: PROVIDER-SW <-> PROVIDER-GW
 '
 
 config_stand_1_var[vm_7]='

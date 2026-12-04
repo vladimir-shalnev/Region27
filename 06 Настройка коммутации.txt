@@ -48,3 +48,10 @@ ovs-vsctl show
 
 
 ===ZSPD-SW===
+
+ip link add link ens19 name ens19.17 type vlan id 17
+ip link set dev ens19.17 up
+ip addr add 78.23.0.67/27 dev ens19.17
+ip route add 0.0.0.0/0 via 78.23.0.65
+echo "nameserver 77.88.8.8" > /etc/resolv.conf
+

@@ -48,3 +48,98 @@ ovs-vsctl show
 
 
 ===ZSPD-SW===
+
+mkdir -p /etc/net/ifaces/ens{19..20}
+echo 'TYPE=eth' | tee /etc/net/ifaces/ens{19..20}/options
+ifup ens19
+ip link add link ens19 name ens19.17 type vlan id 17
+ip link set dev ens19.17 up
+ip addr add 78.23.0.67/27 dev ens19.17
+ip route add 0.0.0.0/0 via 78.23.0.65
+echo "nameserver 77.88.8.8" > /etc/resolv.conf
+
+apt-get update && apt-get install openvswitch -y
+sed -i "s/OVS_REMOVE=yes/OVS_REMOVE=no/g" /etc/net/ifaces/default/options
+systemctl enable openvswitch.service
+reboot
+
+mkdir /etc/net/ifaces/ZSPD-SW
+----
+cat <<EOF > /etc/net/ifaces/ZSPD-SW/options
+TYPE=ovsbr
+HOST='ens19 ens20'
+EOF
+----
+mkdir /etc/net/ifaces/ISP
+----
+cat <<EOF > /etc/net/ifaces/ISP/options
+TYPE=ovsport
+BRIDGE=ZSPD-SW
+VID=17
+EOF
+----
+echo '78.23.0.67/27' > /etc/net/ifaces/ISP/ipv4address
+echo 'default via 78.23.0.65' > /etc/net/ifaces/ISP/ipv4route
+echo 'nameserver 44.44.44.44' > /etc/net/ifaces/ISP/resolv.conf
+systemctl restart network
+
+ovs-vsctl set Port ens19 trunks=17
+ovs-vsctl set Port ens20 tag=17
+ovs-vsctl show
+
+===PROVIDER-SW===
+
+ip link add link ens18 name ens18.25 type vlan id 25
+ip link set ens18.25 up
+ip addr add 78.23.0.2/26 dev ens18.25
+ip route add 0.0.0.0/0 via 78.23.0.1
+echo "nameserver 77.88.8.8" > /etc/resolv.conf
+
+apt-get update && apt-get install -y openvswitch
+sed -i "s/OVS_REMOVE=yes/OVS_REMOVE=no/g" /etc/net/ifaces/default/options
+systemctl enable openvswitch.service
+
+mkdir -p /etc/net/ifaces/ens{19..20}
+echo 'TYPE=eth' | tee /etc/net/ifaces/ens{19..20}/options
+mkdir /etc/net/ifaces/PROVIDER-SW
+----
+cat <<EOF > /etc/net/ifaces/PROVIDER-SW/options
+TYPE=ovsbr
+HOST='ens18'
+EOF
+----
+mkdir /etc/net/ifaces/ISP
+----
+cat <<EOF > /etc/net/ifaces/ISP/options
+TYPE=ovsport
+BRIDGE=PROVIDER-SW
+VID=25
+EOF
+----
+echo "78.23.0.2/26" > /etc/net/ifaces/ISP/ipv4address
+echo "default via 78.23.0.1" > /etc/net/ifaces/ISP/ipv4route
+echo "nameserver 44.44.44.44" > /etc/net/ifaces/ISP/resolv.conf
+systemctl restart network
+ovs-vsctl show
+
+ovs-vsctl add-bond PROVIDER-SW bond0 ens19 ens20
+ovs-vsctl set port bond0 lacp=active
+
+ovs-vsctl set Port ens18 trunk=25
+ovs-vsctl set Port bond0 trunk=25
+
+===PROVIDER-GW===
+
+enable
+conf t
+	port ae.1
+	bind ge0
+	bind ge1
+	lacp mode active
+	lacp enable
+	^z
+wr
+	
+	
+	
+

@@ -135,8 +135,4 @@ conf t
 	lacp enable
 	^z
 wr
-	
-	
-	
 
->>>>>>> f8f165b97b51d4ac8eabff4db9df8118ea8b027b

@@ -124,6 +124,7 @@ ovs-vsctl set port bond0 lacp=active
 ovs-vsctl set Port ens18 trunk=25
 ovs-vsctl set Port bond0 trunk=25
 ovs-appctl lacp/show
+
 ===PROVIDER-GW===
 
 enable
